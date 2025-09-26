@@ -12,10 +12,10 @@ type ResultsCardProps = {
 
 export default function ResultsCard({ icon: Icon, title, value, isCurrency = false, isPercentage = false }: ResultsCardProps) {
     const formattedValue = isCurrency
-        ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+        ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value)
         : isPercentage
         ? `${value.toFixed(2)}%`
-        : new Intl.NumberFormat('en-US').format(value);
+        : new Intl.NumberFormat('en-IN').format(value);
 
     return (
         <Card>

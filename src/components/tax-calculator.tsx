@@ -62,8 +62,8 @@ export default function TaxCalculator() {
     resolver: zodResolver(DeductionOptimizerSchema),
     defaultValues: {
       filingStatus: "Single",
-      grossIncome: 100000,
-      itemizedDeductions: 15000,
+      grossIncome: 1000000,
+      itemizedDeductions: 150000,
     },
   });
 
@@ -121,7 +121,7 @@ export default function TaxCalculator() {
           Federal Income Tax Calculator
         </CardTitle>
         <CardDescription>
-          Estimate your U.S. federal income tax liability for the current tax year.
+          Estimate your U.S. federal income tax liability for the current tax year. This calculator is for educational purposes only.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -169,7 +169,7 @@ export default function TaxCalculator() {
                             <FormControl>
                                 <div className="relative">
                                     <Landmark className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                                    <Input type="number" placeholder="e.g., 100000" {...field} className="pl-10" />
+                                    <Input type="number" placeholder="e.g., 1000000" {...field} className="pl-10" />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -187,7 +187,7 @@ export default function TaxCalculator() {
                                     <FormControl>
                                         <div className="relative">
                                             <FileText className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                                            <Input type="number" placeholder="e.g., 15000" {...field} className="pl-10" />
+                                            <Input type="number" placeholder="e.g., 150000" {...field} className="pl-10" />
                                         </div>
                                     </FormControl>
                                     <FormDescription>
@@ -221,7 +221,7 @@ export default function TaxCalculator() {
                             <CardContent className="space-y-2">
                                 <p className="text-sm">{deductionOptimizationResult.recommendation}</p>
                                 {deductionOptimizationResult.taxSavings > 0 && 
-                                    <p className="text-sm font-semibold">Estimated Savings: <span className="text-green-600 dark:text-green-400">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(deductionOptimizationResult.taxSavings)}</span></p>
+                                    <p className="text-sm font-semibold">Estimated Savings: <span className="text-green-600 dark:text-green-400">{new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(deductionOptimizationResult.taxSavings)}</span></p>
                                 }
                             </CardContent>
                          </Card>
